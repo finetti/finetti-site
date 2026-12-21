@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books — Vinicius Finetti</title>
+<meta name="description" content="A living list of philosophy and classic literature that I keep and revisit. Each book carries my rating of its importance and the depth I found in it.">
+<style>
+:root{
+  --ink:#10233a; --ink-soft:#3d526e; --paper:#faf8f4; --card:#ffffff;
+  --navy:#0b2a4a; --gold:#c79a3b; --gold-soft:#e8c476; --line:#e5ded0;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:650;letter-spacing:.02em;text-decoration:none}
+.brand span{color:var(--gold)}
+.nav-links{display:flex;gap:26px}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--ink)}
+.lang{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600}
+.lang a{text-decoration:none;color:var(--ink-soft);padding:5px 10px;border-radius:999px}
+.lang a.on{background:var(--navy);color:#fff}
+.nav-right{display:flex;align-items:center;gap:26px}
+@media(max-width:760px){.nav-links{display:none}}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 0 64px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:48px 0 40px}}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(40px,6vw,64px);line-height:1.08;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--navy);box-shadow:inset 0 -0.32em 0 var(--gold-soft)}
+.lead{margin-top:22px;font-size:19px;color:var(--ink-soft);max-width:34em}
+.hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+.hero-meta{margin-top:26px;font-size:14px;color:var(--ink-soft)}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:auto;display:block;border-radius:var(--radius);box-shadow:0 24px 60px rgba(11,42,74,.18)}
+.hero-photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold-soft);border-radius:var(--radius);z-index:-1}
+
+.slideshow{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(11,42,74,.18)}
+.slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s ease}
+.slideshow img.on{opacity:1}
+.hero-photo img{box-shadow:none}
+.photo-cap{margin-top:14px;font-size:13px;color:var(--ink-soft);text-align:center}
+
+section{padding:56px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}
+.sec-head h2{font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:650}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about p{color:var(--ink-soft);font-size:17px}
+.about p+p{margin-top:16px}
+.about strong{color:var(--ink)}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.facts h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.facts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
+.facts dt{font-weight:600;color:var(--ink)}
+.facts dd{color:var(--ink-soft)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,42,74,.10)}
+.card .ico{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:20px;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:15px;color:var(--ink-soft)}
+.tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#f3ecdc;color:#7a5c14}
+
+.journey{display:grid;gap:0}
+.step{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:22px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:640px){.step{grid-template-columns:1fr;gap:6px}}
+.step .when{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.step h3{font-size:19px;margin-bottom:4px}
+.step h3 .co{color:var(--ink-soft);font-weight:500}
+.step p{color:var(--ink-soft);font-size:16px;max-width:46em}
+
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.edu{grid-template-columns:1fr}}
+.edu-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.edu-card .yr{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.edu-card h3{font-size:18px;margin:6px 0 4px}
+.edu-card p{font-size:15px;color:var(--ink-soft)}
+.certs{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.certs h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px}
+@media(max-width:700px){.cert-grid{grid-template-columns:1fr}}
+.cert{display:flex;justify-content:space-between;gap:14px;font-size:15px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cert b{font-weight:600}
+.cert span{color:var(--ink-soft);text-align:right;white-space:nowrap}
+.cert-note{margin-top:16px;font-size:14px;color:var(--ink-soft)}
+
+.contact{background:var(--navy);color:#eef3f9;border-radius:26px;padding:48px;text-align:center}
+@media(max-width:640px){.contact{padding:36px 24px}}
+.contact h2{font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:650;margin-bottom:12px}
+.contact p{color:#b9c9dc;max-width:36em;margin:0 auto}
+.contact-links{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.contact-links a{display:inline-block;padding:12px 24px;border-radius:999px;border:1px solid #35597f;color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:background .15s ease}
+.contact-links a:hover{background:#143a63}
+.contact-links a.solid{background:var(--gold);border-color:var(--gold);color:#1c1405}
+
+footer{padding:36px 0 44px;text-align:center;font-size:14px;color:var(--ink-soft)}
+footer .brand{font-size:18px}
+</style>
+<style>
+  table.livros{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:.95rem}
+  table.livros th{text-align:left;padding:.5rem .6rem;border-bottom:2px solid var(--line,#ddd);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75}
+  table.livros td{padding:.55rem .6rem;border-bottom:1px solid var(--line,#eee);vertical-align:top}
+  table.livros .num{opacity:.55;width:2rem}
+  table.livros .autor{opacity:.75;font-size:.88rem}
+  table.livros .prof{color:#e8a33d;white-space:nowrap}
+  table.livros .prof .dim{opacity:.25}
+  table.livros .nota{font-weight:700;text-align:right}
+  @media (max-width:640px){ table.livros .pais, table.livros .cat{display:none} }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav>
+    <a class="brand" href="../">Vinicius Finetti</a>
+    <span class="lang-switch"><a href="../../livros/" lang="pt-BR">PT</a></span>
+  </nav>
+</header>
+<main class="wrap">
+  <h1>Books that shape my thinking</h1>
+  <p>A living list of philosophy and classic literature that I keep and revisit. Each book carries my rating of its importance and the depth I found in it.</p>
+  <table class="livros">
+    <thead><tr><th>#</th><th>Book</th><th>Country</th><th>Category</th><th>Depth</th><th>Rating</th></tr></thead>
+    <tbody>
+<tr><td class="num">1</td><td><strong>The Death of Ivan Ilyich</strong><br><span class="autor">Leo Tolstoy</span></td><td class="pais">🇷🇺 Russia</td><td class="cat">Russian literature</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">2</td><td><strong>The Stranger</strong><br><span class="autor">Albert Camus</span></td><td class="pais">🇫🇷 France</td><td class="cat">Existentialism / French literature</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9.5</td></tr>
+<tr><td class="num">3</td><td><strong>Death of a Salesman</strong><br><span class="autor">Arthur Miller</span></td><td class="pais">🇺🇸 USA</td><td class="cat">Theatre / Drama</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9</td></tr>
+<tr><td class="num">4</td><td><strong>Man's Search for Meaning</strong><br><span class="autor">Viktor Frankl</span></td><td class="pais">🇦🇹 Austria</td><td class="cat">Psychology / Existentialism</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">5</td><td><strong>The Old Man and the Sea</strong><br><span class="autor">Ernest Hemingway</span></td><td class="pais">🇺🇸 USA</td><td class="cat">American literature</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9</td></tr>
+<tr><td class="num">6</td><td><strong>Sophie's World</strong><br><span class="autor">Jostein Gaarder</span></td><td class="pais">🇳🇴 Norway</td><td class="cat">Philosophy / Novel</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9</td></tr>
+<tr><td class="num">7</td><td><strong>Meditations</strong><br><span class="autor">Marcus Aurelius</span></td><td class="pais">🇮🇹 Ancient Rome</td><td class="cat">Philosophy / Stoicism</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">8</td><td><strong>Letters from a Stoic</strong><br><span class="autor">Seneca</span></td><td class="pais">🇮🇹 Ancient Rome</td><td class="cat">Philosophy / Stoicism</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">9</td><td><strong>The Little Prince</strong><br><span class="autor">Antoine de Saint-Exupéry</span></td><td class="pais">🇫🇷 France</td><td class="cat">Literature / Philosophical fable</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9</td></tr>
+<tr><td class="num">10</td><td><strong>1984</strong><br><span class="autor">George Orwell</span></td><td class="pais">🇬🇧 United Kingdom</td><td class="cat">Dystopia / Politics</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">11</td><td><strong>Brave New World</strong><br><span class="autor">Aldous Huxley</span></td><td class="pais">🇬🇧 United Kingdom</td><td class="cat">Dystopia / Political philosophy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">9.5</td></tr>
+<tr><td class="num">12</td><td><strong>Barren Lives</strong><br><span class="autor">Graciliano Ramos</span></td><td class="pais">🇧🇷 Brazil</td><td class="cat">Brazilian literature</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9.5</td></tr>
+<tr><td class="num">13</td><td><strong>Frankenstein</strong><br><span class="autor">Mary Shelley</span></td><td class="pais">🇬🇧 United Kingdom</td><td class="cat">Gothic / English literature</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">9.5</td></tr>
+<tr><td class="num">14</td><td><strong>Oedipus Rex</strong><br><span class="autor">Sophocles</span></td><td class="pais">🇬🇷 Greece</td><td class="cat">Greek tragedy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">15</td><td><strong>Iliad</strong><br><span class="autor">Homer</span></td><td class="pais">🇬🇷 Greece</td><td class="cat">Epic / Greek literature</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">16</td><td><strong>Odyssey</strong><br><span class="autor">Homer</span></td><td class="pais">🇬🇷 Greece</td><td class="cat">Epic / Greek literature</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">17</td><td><strong>Symposium</strong><br><span class="autor">Plato</span></td><td class="pais">🇬🇷 Greece</td><td class="cat">Greek philosophy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">18</td><td><strong>Republic</strong><br><span class="autor">Plato</span></td><td class="pais">🇬🇷 Greece</td><td class="cat">Political philosophy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">19</td><td><strong>Confessions</strong><br><span class="autor">Saint Augustine</span></td><td class="pais">🇩🇿 Roman Numidia</td><td class="cat">Philosophy / Theology</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">9.5</td></tr>
+<tr><td class="num">20</td><td><strong>The Prince</strong><br><span class="autor">Niccolò Machiavelli</span></td><td class="pais">🇮🇹 Italy</td><td class="cat">Political philosophy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">21</td><td><strong>The Posthumous Memoirs of Brás Cubas</strong><br><span class="autor">Machado de Assis</span></td><td class="pais">🇧🇷 Brazil</td><td class="cat">Brazilian literature / Satire / Philosophy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">22</td><td><strong>The Trial</strong><br><span class="autor">Franz Kafka</span></td><td class="pais">🇨🇿 Czech Republic*</td><td class="cat">Literature / Existentialism</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">9.5</td></tr>
+<tr><td class="num">23</td><td><strong>Notes from Underground</strong><br><span class="autor">Fyodor Dostoevsky</span></td><td class="pais">🇷🇺 Russia</td><td class="cat">Russian literature / Psychology</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">9.5</td></tr>
+<tr><td class="num">24</td><td><strong>Crime and Punishment</strong><br><span class="autor">Fyodor Dostoevsky</span></td><td class="pais">🇷🇺 Russia</td><td class="cat">Russian literature</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">25</td><td><strong>Blindness</strong><br><span class="autor">José Saramago</span></td><td class="pais">🇵🇹 Portugal</td><td class="cat">Portuguese literature / Allegory</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">26</td><td><strong>Hamlet</strong><br><span class="autor">William Shakespeare</span></td><td class="pais">🇬🇧 United Kingdom</td><td class="cat">Theatre / Tragedy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">27</td><td><strong>One Hundred Years of Solitude</strong><br><span class="autor">Gabriel García Márquez</span></td><td class="pais">🇨🇴 Colombia</td><td class="cat">Magic realism / Latin American literature</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">28</td><td><strong>Don Quixote</strong><br><span class="autor">Miguel de Cervantes</span></td><td class="pais">🇪🇸 Spain</td><td class="cat">Spanish literature / Novel</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">29</td><td><strong>Nicomachean Ethics</strong><br><span class="autor">Aristotle</span></td><td class="pais">🇬🇷 Greece</td><td class="cat">Philosophy / Ethics</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">30</td><td><strong>Existentialism Is a Humanism</strong><br><span class="autor">Jean-Paul Sartre</span></td><td class="pais">🇫🇷 France</td><td class="cat">Philosophy / Existentialism</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9</td></tr>
+<tr><td class="num">31</td><td><strong>Groundwork of the Metaphysics of Morals</strong><br><span class="autor">Immanuel Kant</span></td><td class="pais">🇩🇪 Germany</td><td class="cat">Philosophy / Ethics</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">32</td><td><strong>The Problems of Philosophy</strong><br><span class="autor">Bertrand Russell</span></td><td class="pais">🇬🇧 United Kingdom</td><td class="cat">Philosophy</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9</td></tr>
+<tr><td class="num">33</td><td><strong>On the Genealogy of Morality</strong><br><span class="autor">Friedrich Nietzsche</span></td><td class="pais">🇩🇪 Germany</td><td class="cat">Philosophy / Critique of morality</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">34</td><td><strong>Beyond Good and Evil</strong><br><span class="autor">Friedrich Nietzsche</span></td><td class="pais">🇩🇪 Germany</td><td class="cat">Philosophy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">35</td><td><strong>The Divine Comedy</strong><br><span class="autor">Dante Alighieri</span></td><td class="pais">🇮🇹 Italy</td><td class="cat">Poetry / Italian literature</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">36</td><td><strong>The Brothers Karamazov</strong><br><span class="autor">Fyodor Dostoevsky</span></td><td class="pais">🇷🇺 Russia</td><td class="cat">Russian literature / Philosophy</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">37</td><td><strong>The Devil to Pay in the Backlands</strong><br><span class="autor">João Guimarães Rosa</span></td><td class="pais">🇧🇷 Brazil</td><td class="cat">Brazilian literature</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">38</td><td><strong>Thus Spoke Zarathustra</strong><br><span class="autor">Friedrich Nietzsche</span></td><td class="pais">🇩🇪 Germany</td><td class="cat">Philosophy / Philosophical poetry</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">10</td></tr>
+<tr><td class="num">39</td><td><strong>Beyond the Pleasure Principle</strong><br><span class="autor">Sigmund Freud</span></td><td class="pais">🇦🇹 Austria</td><td class="cat">Psychoanalysis / Philosophy</td><td class="prof">★★★★<span class="dim">★</span></td><td class="nota">9</td></tr>
+<tr><td class="num">40</td><td><strong>To Kill a Mockingbird</strong><br><span class="autor">Harper Lee</span></td><td class="pais">🇺🇸 USA</td><td class="cat">American literature / Social drama</td><td class="prof">★★★★★<span class="dim"></span></td><td class="nota">9.5</td></tr>
+    </tbody>
+  </table>
+  <p><a href="../">← Back to home</a></p>
+</main>
+<footer class="wrap"><p>List kept by Vinicius Finetti. Ratings and depth are personal assessments.</p></footer>
+</body>
+</html>
